@@ -76,7 +76,7 @@ export default function Envelope({
         className="absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(46, 24, 38, 0.75) 100%)",
+            "radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(124, 10, 30, 0.75) 100%)",
         }}
       />
 
@@ -85,13 +85,13 @@ export default function Envelope({
           phase === "exiting" ? "done" : ""
         }`}
       >
-        <Monogram className="w-12 h-12 text-rose-500/80" />
+        <Monogram className="w-12 h-12 text-gold-500/80" />
 
         <div className="env-stage flex flex-col items-center">
           <div className={`env ${isOpen ? "open" : ""}`}>
             <div className="env-back" />
 
-            {/* curtain stage — replaces the wax seal with a parting curtain */}
+            {/* curtain stage — parting curtain opening */}
             <div className={`curtain-stage ${isOpen ? "curtain-open" : ""}`}>
               <div className="curtain curtain-left" />
               <div className="curtain curtain-right" />
@@ -109,7 +109,7 @@ export default function Envelope({
 
             {/* invitation card (slides up out of the pocket) */}
             <div className="env-card">
-              <Monogram className="w-10 h-10 text-rose-600" />
+              <Monogram className="w-10 h-10 text-gold-600" />
               <p className="font-script text-[22px] leading-none text-royal-800">
                 You are invited
               </p>
@@ -147,7 +147,7 @@ export default function Envelope({
 
         <div className="text-center">
           <p
-            className="kicker text-rose-500/90"
+            className="kicker text-gold-500/90"
             style={{ animation: phase === "sealed" ? "promptPulse 2.4s ease-in-out infinite" : undefined }}
           >
             Pull the curtain to open your invitation

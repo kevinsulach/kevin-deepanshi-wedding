@@ -157,14 +157,11 @@ export const WEDDING = {
     hero: heroCouple,
     gallery: [
       { src: heroCouple, caption: "The two of them", place: "Majestic Crown" },
-      { src: haldi, caption: "Haldi morning", place: "Delhi" },
       { src: rings, caption: "The promise", place: "Forever" },
       { src: silhouette, caption: "Golden hour", place: "Palace corridor" },
-      { src: mehendi, caption: "Mehendi nights", place: "Home" },
       { src: deepanshi, caption: "Her moment", place: "Portrait" },
     ],
     polaroids: [
-      { src: haldi, caption: "haldi day" },
       { src: rings, caption: "the promise" },
       { src: silhouette, caption: "golden hour" },
     ],
