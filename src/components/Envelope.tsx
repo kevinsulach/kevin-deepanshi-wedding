@@ -33,7 +33,7 @@ export default function Envelope({
   onSealTap,
   onDone,
 }: {
-  /** called the instant the guest taps the pull-tab (safe to start audio) */
+  /** called the instant the guest taps the seal (safe to start audio) */
   onSealTap: () => void;
   /** called when the overlay has fully exited */
   onDone: () => void;
@@ -91,23 +91,28 @@ export default function Envelope({
           <div className={`env ${isOpen ? "open" : ""}`}>
             <div className="env-back" />
 
-            {/* curtain stage — parting curtain opening */}
-            <div className={`curtain-stage ${isOpen ? "curtain-open" : ""}`}>
-              <div className="curtain curtain-left" />
-              <div className="curtain curtain-right" />
-              <div className="curtain-divider" />
+            {/* folded paper flaps with wax seal — matches your screenshot */}
+            <div className={`folded-stage ${isOpen ? "folded-open" : ""}`}>
+              {/* left folded flap */}
+              <div className="paper-flap folded-flap-left" />
+              {/* right folded flap */}
+              <div className="paper-flap folded-flap-right" />
 
+              {/* central divider line where flaps meet */}
+              <div className="folded-divider" />
+
+              {/* wax seal in center */}
               <button
                 type="button"
                 onClick={open}
-                className="curtain-tie"
-                aria-label="Pull the curtain to open your invitation"
+                className="wax-seal"
+                aria-label="Pull the seal to open your invitation"
               >
                 {WEDDING.initials.replace(" & ", "&")}
               </button>
             </div>
 
-            {/* invitation card (slides up out of the pocket) */}
+            {/* invitation card revealed behind flaps */}
             <div className="env-card">
               <Monogram className="w-10 h-10 text-gold-600" />
               <p className="font-script text-[22px] leading-none text-royal-800">
@@ -150,7 +155,7 @@ export default function Envelope({
             className="kicker text-gold-500/90"
             style={{ animation: phase === "sealed" ? "promptPulse 2.4s ease-in-out infinite" : undefined }}
           >
-            Pull the curtain to open your invitation
+            Pull the seal to open your invitation
           </p>
           <p className="mt-3 font-serif italic text-[15px] text-ivory-200/60">
             {WEDDING.groom} &amp; {WEDDING.bride}
