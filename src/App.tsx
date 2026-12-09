@@ -461,7 +461,6 @@ export default function App() {
         <Story />
         <Gallery />
         <Venue />
-        <DressCode />
         <RsvpForm />
       </main>
       <Footer />

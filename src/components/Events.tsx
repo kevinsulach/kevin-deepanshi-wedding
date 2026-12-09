@@ -8,6 +8,10 @@ function icsStamp(d: Date) {
   return d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
 }
 
+function mapUrlFor(venue: string) {
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venue)}`;
+}
+
 function downloadICS(ev: WeddingEvent) {
   if (!ev.dateISO) return;
   const start = new Date(ev.dateISO);
@@ -25,7 +29,7 @@ function downloadICS(ev: WeddingEvent) {
     `SUMMARY:${ev.name} — Kevin & Deepanshi`,
     `LOCATION:${ev.venue}`,
     `DESCRIPTION:${ev.subtitle ?? ""}`,
-    `URL:${WEDDING.mapUrl}`,
+    `URL:${mapUrlFor(ev.venue)}`,
     "END:VEVENT",
     "END:VCALENDAR",
   ];
@@ -75,7 +79,7 @@ function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <a className="btn btn-gold" href={WEDDING.mapUrl} target="_blank" rel="noreferrer">
+            <a className="btn btn-gold" href={mapUrlFor(ev.venue)} target="_blank" rel="noreferrer">
               <MapPinIcon className="h-3.5 w-3.5" />
               View on Map
             </a>
