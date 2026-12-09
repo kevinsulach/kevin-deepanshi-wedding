@@ -431,268 +431,425 @@ body {
   z-index: 0;
 }
 
-.env-back {
-  position: absolute;
+/* ----------------------- folded invitation ------------------------ */
+/* Two paper flaps meet in the centre, held by a satin ribbon and a square
+   wax seal. Opening rolls each flap out to its side like a curtain. */
+
+.fold-root {
+  --fold-dur: 1.9s;
+  --fold-delay: 0.28s;
+  --fold-ease: cubic-bezier(0.72, 0, 0.18, 1);
+  --fold-y: 44%; /* vertical position of the seal and ribbon */
+  --fold-paper: #fdf7f1;
+  --fold-seal: 88px; /* size of the square wax seal */
+  --fold-band: 44px; /* height of the satin ribbon */
+  position: fixed;
   inset: 0;
-  border-radius: 5px;
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.05), transparent 40%),
-    linear-gradient(160deg, #9d1328, #7c0a1e 78%);
-  box-shadow: 0 30px 60px -18px rgba(0, 0, 0, 0.65), inset 0 0 0 1px rgba(212, 175, 55, 0.25);
-  z-index: 1;
-}
-
-.env-card {
-  position: absolute;
-  left: 50%;
-  top: 7%;
-  width: 86%;
-  height: 92%;
-  transform: translate(-50%, 0);
-  background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
-    linear-gradient(175deg, #fffdf9, #f4edde);
-  border: 1px solid rgba(212, 175, 55, 0.8);
-  box-shadow: 0 0 0 4px #fffdf9, 0 0 0 5px rgba(212, 175, 55, 0.5), 0 18px 40px -12px rgba(0, 0, 0, 0.5);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 4px;
-  z-index: 3;
-  transition: transform 1.65s cubic-bezier(0.65, 0.02, 0.28, 1) 0.85s;
-}
-.open .env-card {
-  transform: translate(-50%, -74%) scale(1.03) rotate(-1deg);
-}
-
-.env-pocket {
-  position: absolute;
-  z-index: 4;
-}
-.env-pocket-l {
-  inset: 0 50% 0 0;
-  clip-path: polygon(0 0, 100% 50%, 0 100%);
-  background: linear-gradient(105deg, #9d1328 0%, #7c0a1e 82%, #4e1027 96%, #bf1a32 100%);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
-}
-.env-pocket-r {
-  inset: 0 0 0 50%;
-  clip-path: polygon(0 50%, 100% 0, 100% 100%);
-  background: linear-gradient(255deg, #9d1328 0%, #7c0a1e 82%, #4e1027 96%, #bf1a32 100%);
-  box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
-}
-.env-pocket-b {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: 58%;
-  clip-path: polygon(0 100%, 50% 26%, 100% 100%);
-  background: linear-gradient(180deg, #9d1328 0%, #7c0a1e 55%, #4e1027 100%);
-  z-index: 5;
-  box-shadow: inset 0 -6px 22px rgba(0, 0, 0, 0.4);
-}
-
-.env-flap {
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 0;
-  height: 58%;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background:
-    radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.16), transparent 62%),
-    linear-gradient(180deg, #9d1328 0%, #7c0a1e 55%, #4e1027 100%);
-  box-shadow: inset 0 -4px 14px rgba(0, 0, 0, 0.35);
-  transform-origin: 50% 0%;
-  transform: rotateX(0deg);
-  transition: transform 1.15s cubic-bezier(0.6, 0.04, 0.32, 1);
-  z-index: 6;
-}
-.env-flap::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  clip-path: polygon(0 0, 100% 0, 50% 100%);
-  background: linear-gradient(0deg, rgba(212, 175, 55, 0.14), transparent 55%);
-}
-.open .env-flap {
-  transform: rotateX(180deg);
-  z-index: 2;
-}
-
-.wax-seal {
-  position: absolute;
-  left: 50%;
-  top: 58%;
-  width: 62px;
-  height: 62px;
-  transform: translate(-50%, -50%);
-  z-index: 7;
-  border: 0;
-  cursor: pointer;
-  border-radius: 47% 53% 51% 49% / 54% 46% 53% 47%;
-  background: radial-gradient(circle at 34% 28%, #f4c2d1, #c98fa8 38%, #b46f8c 68%, #7c3c55 96%);
-  box-shadow:
-    0 5px 14px rgba(0, 0, 0, 0.5),
-    inset 0 2px 5px rgba(251, 230, 240, 0.65),
-    inset 0 -4px 8px rgba(77, 32, 60, 0.55);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-serif);
-  font-weight: 700;
-  font-size: 15px;
-  color: #17281c;
-  text-shadow: 0 1px 0 rgba(244, 224, 142, 0.65);
-  letter-spacing: 0.02em;
-}
-.wax-seal::before {
-  content: "";
-  position: absolute;
-  inset: 6px;
-  border: 1px dashed rgba(77, 32, 60, 0.5);
-  border-radius: 50%;
-}
-.wax-seal::after {
-  content: "";
-  position: absolute;
-  inset: -9px;
-  border: 1px solid rgba(201, 138, 163, 0.65);
-  border-radius: 50%;
-  animation: sealPulse 2.3s ease-out infinite;
-}
-.wax-seal:hover {
-  filter: brightness(1.08);
-}
-.wax-seal.cracked {
-  transform: translate(-50%, -50%) scale(1.45) rotate(12deg);
-  opacity: 0;
-  filter: blur(3px);
-  transition: transform 0.85s cubic-bezier(0.5, 0, 0.8, 0.4), opacity 0.85s, filter 0.85s;
-  pointer-events: none;
-}
-
-/* --------------------------- folded paper flaps + wax seal opening ------------------------------ */
-
-.folded-stage {
-  position: absolute;
-  inset: 0;
+  z-index: 50;
   overflow: hidden;
-  border-radius: 6px;
+  transition: opacity 0.6s ease;
 }
-
-.paper-flap {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
-  background:
-    linear-gradient(180deg, #fbf2e8 0%, #e9d38a 40%, #d4af37 100%);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  box-shadow: inset 0 0 20px rgba(124, 10, 30, 0.2);
-  transition: transform 1.2s cubic-bezier(0.6, 0, 0.4, 1);
-  will-change: transform;
-  z-index: 4;
-}
-.paper-flap.folded-flap-left {
-  left: 0;
-  transform-origin: left center;
-  clip-path: polygon(0 0, 100% 0, 52% 100%, 0 100%);
-}
-.paper-flap.folded-flap-right {
-  right: 0;
-  transform-origin: right center;
-  clip-path: polygon(48% 0, 100% 0, 100% 100%, 0 100%);
-}
-
-/* flaps slide outward to reveal card behind */
-.folded-open .folded-flap-left {
-  transform: translateX(-105%);
-}
-.folded-open .folded-flap-right {
-  transform: translateX(105%);
-}
-
-.folded-divider {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 2px;
-  background: linear-gradient(to bottom, transparent, rgba(212, 175, 55, 0.4), transparent);
-  transform: translateX(-50%);
-  z-index: 5;
+.fold-root.is-leaving {
+  opacity: 0;
   pointer-events: none;
 }
 
-.wax-seal {
+.fold-flap {
   position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%, #f3e3ae, #d4af37 40%, #b08a24 70%, #8a6a14 100%);
-  border: 2px solid rgba(212, 175, 55, 0.6);
+  top: 0;
+  bottom: 0;
+  width: calc(50% + 0.5px); /* tiny overlap so no gap shows on odd widths */
+}
+.fold-flap-l {
+  left: 0;
+}
+.fold-flap-r {
+  right: 0;
+}
+
+/* .fold-clip slides out while .fold-paper slides back by the same amount, so
+   the artwork stays still and the visible edge travels: the paper "rolls". */
+.fold-clip,
+.fold-paper,
+.fold-mover {
+  position: absolute;
+  inset: 0;
+  transition: transform var(--fold-dur) var(--fold-ease) var(--fold-delay);
+  will-change: transform;
+}
+.fold-clip {
+  overflow: hidden;
+}
+.fold-mover {
+  pointer-events: none;
+}
+.is-open .fold-flap-l .fold-clip {
+  transform: translateX(-100%);
+}
+.is-open .fold-flap-l .fold-paper {
+  transform: translateX(100%);
+}
+.is-open .fold-flap-l .fold-mover {
+  transform: translateX(calc(-100% - 14px));
+}
+.is-open .fold-flap-r .fold-clip {
+  transform: translateX(100%);
+}
+.is-open .fold-flap-r .fold-paper {
+  transform: translateX(-100%);
+}
+.is-open .fold-flap-r .fold-mover {
+  transform: translateX(calc(100% + 14px));
+}
+
+.fold-paper {
+  background-color: var(--fold-paper);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(90deg, #f6ece0 0%, #fdf7f1 26%, #fffaf5 74%, #f4e9dc 100%);
+}
+.fold-flap-r .fold-paper {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.05'/%3E%3C/svg%3E"),
+    linear-gradient(270deg, #f6ece0 0%, #fdf7f1 26%, #fffaf5 74%, #f4e9dc 100%);
+}
+/* fine gold frame around the card (the open side is the centre seam) */
+.fold-paper::before {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1px solid rgba(176, 138, 36, 0.32);
+  pointer-events: none;
+}
+.fold-flap-l .fold-paper::before {
+  right: 0;
+  border-right: 0;
+}
+.fold-flap-r .fold-paper::before {
+  left: 0;
+  border-left: 0;
+}
+/* the centre seam: a soft crease and a hairline where the flaps meet */
+.fold-paper::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 26px;
+  pointer-events: none;
+}
+.fold-flap-l .fold-paper::after {
+  right: 0;
+  background: linear-gradient(90deg, transparent, rgba(122, 86, 52, 0.13));
+  border-right: 1px solid rgba(138, 106, 20, 0.5);
+}
+.fold-flap-r .fold-paper::after {
+  left: 0;
+  background: linear-gradient(270deg, transparent, rgba(122, 86, 52, 0.13));
+  border-left: 1px solid rgba(138, 106, 20, 0.5);
+}
+
+/* embossed floral vine down each outer edge */
+.fold-vine {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  filter: drop-shadow(0.9px 0.9px 0 rgba(255, 255, 255, 0.95)) drop-shadow(-0.7px -0.7px 0 rgba(112, 84, 50, 0.3));
+}
+.fold-flap-l .fold-vine {
+  left: 20px;
+}
+.fold-flap-r .fold-vine {
+  right: 20px;
+  transform: scaleX(-1);
+}
+
+/* satin ribbon running across both flaps, under the seal */
+.fold-ribbon {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--fold-y);
+  height: var(--fold-band);
+  transform: translateY(-50%);
+  background: linear-gradient(
+    180deg,
+    var(--color-royal-950) 0%,
+    var(--color-royal-900) 14%,
+    var(--color-royal-700) 33%,
+    var(--color-royal-800) 50%,
+    var(--color-royal-900) 72%,
+    var(--color-royal-950) 100%
+  );
   box-shadow:
-    0 6px 16px rgba(0, 0, 0, 0.4),
-    inset 0 2px 6px rgba(255, 255, 255, 0.5);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+    inset 0 1px 0 rgba(243, 227, 174, 0.75),
+    inset 0 -1px 0 rgba(243, 227, 174, 0.5),
+    inset 0 9px 10px -8px rgba(255, 255, 255, 0.35),
+    0 7px 14px -6px rgba(70, 8, 20, 0.45);
+}
+
+/* the curl of paper at each moving edge */
+.fold-roll {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 38px;
+  opacity: 0;
+  transform: scaleX(0.35);
+  transition:
+    opacity 0.28s ease var(--fold-delay),
+    transform var(--fold-dur) var(--fold-ease) var(--fold-delay);
+}
+.fold-flap-l .fold-roll {
+  right: -10px;
+  transform-origin: right center;
+  background: linear-gradient(90deg, #a98f6e 0%, #dccab2 10%, #f7eee2 26%, #fffdf9 42%, #f6ecdf 60%, #d6c2a8 82%, #a38866 100%);
+  box-shadow:
+    14px 0 28px rgba(70, 24, 14, 0.28),
+    3px 0 6px rgba(70, 24, 14, 0.24),
+    -5px 0 9px rgba(70, 24, 14, 0.12);
+}
+.fold-flap-r .fold-roll {
+  left: -10px;
+  transform-origin: left center;
+  background: linear-gradient(270deg, #a98f6e 0%, #dccab2 10%, #f7eee2 26%, #fffdf9 42%, #f6ecdf 60%, #d6c2a8 82%, #a38866 100%);
+  box-shadow:
+    -14px 0 28px rgba(70, 24, 14, 0.28),
+    -3px 0 6px rgba(70, 24, 14, 0.24),
+    5px 0 9px rgba(70, 24, 14, 0.12);
+}
+/* the ribbon wrapped around the curl */
+.fold-roll::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--fold-y);
+  height: var(--fold-band);
+  transform: translateY(-50%);
+  background:
+    linear-gradient(90deg, rgba(40, 4, 10, 0.5), rgba(255, 255, 255, 0.16) 42%, rgba(40, 4, 10, 0.55)),
+    linear-gradient(
+      180deg,
+      var(--color-royal-950) 0%,
+      var(--color-royal-900) 14%,
+      var(--color-royal-700) 33%,
+      var(--color-royal-800) 50%,
+      var(--color-royal-900) 72%,
+      var(--color-royal-950) 100%
+    );
+}
+.is-open .fold-roll {
+  opacity: 1;
+  transform: scaleX(1.15);
+}
+
+/* seal, prompt and names sit above both flaps */
+.fold-center {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.fold-seal-wrap {
+  position: absolute;
+  left: 50%;
+  top: var(--fold-y);
+  transform: translate(-50%, -50%);
+  pointer-events: auto;
+}
+.fold-seal {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: var(--fold-seal);
+  height: var(--fold-seal);
+  border: 0;
+  padding: 0;
   cursor: pointer;
-  z-index: 6;
-  transition: transform 0.4s ease, filter 0.3s;
+  -webkit-tap-highlight-color: transparent;
+  border-radius: 20% 24% 21% 23% / 23% 20% 24% 21%;
+  background: radial-gradient(circle at 32% 26%, #f6e6a6, #d4af37 40%, #a37b1c 72%, #6b4c0c 100%);
+  box-shadow:
+    0 10px 22px rgba(60, 20, 8, 0.4),
+    0 2px 4px rgba(60, 20, 8, 0.3),
+    inset 0 2px 5px rgba(255, 246, 208, 0.7),
+    inset 0 -5px 9px rgba(56, 34, 0, 0.5);
   font-family: var(--font-serif);
   font-weight: 700;
-  font-size: 15px;
-  color: #5c2d0e;
-  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.6);
+  font-size: calc(var(--fold-seal) * 0.24);
   letter-spacing: 0.02em;
+  color: #4a3208;
+  text-shadow: 0 1px 0 rgba(255, 240, 190, 0.65);
+  animation: foldSealBreath 2.6s ease-in-out infinite;
+  transition:
+    transform 1s cubic-bezier(0.4, 0, 0.3, 1),
+    opacity 1s ease,
+    filter 1s ease;
 }
-.wax-seal:hover {
-  filter: brightness(1.1);
-  transform: translate(-50%, -50%) scale(1.08);
-}
-.wax-seal:active {
-  transform: translate(-50%, -50%) scale(0.94);
-}
-.wax-seal::before {
+.fold-seal::before {
   content: "";
   position: absolute;
-  inset: 7px;
-  border: 1px dashed rgba(138, 106, 20, 0.5);
-  border-radius: 50%;
+  inset: 9px;
+  border: 1.5px solid rgba(74, 50, 8, 0.45);
+  border-radius: 12%;
+  box-shadow: 0 1px 0 rgba(255, 244, 200, 0.45);
 }
-.wax-seal::after {
+.fold-seal::after {
   content: "";
   position: absolute;
-  inset: -8px;
-  border: 1px solid rgba(212, 175, 55, 0.5);
-  border-radius: 50%;
-  animation: sealPulse 2.3s ease-out infinite;
+  inset: -6px;
+  border: 1px solid rgba(176, 138, 36, 0.8);
+  border-radius: inherit;
+  animation: foldSealRing 2.6s ease-out infinite;
 }
-
-/* when open, hide the seal */
-.folded-open .wax-seal {
+.fold-seal:hover {
+  filter: brightness(1.07);
+}
+.fold-seal:focus-visible {
+  outline: 2px solid var(--color-royal-900);
+  outline-offset: 6px;
+}
+.is-open .fold-seal,
+.is-leaving .fold-seal {
+  animation: none;
+  transform: translateY(-16px) scale(1.24) rotate(-7deg);
   opacity: 0;
+  filter: blur(2px);
   pointer-events: none;
-  transition: opacity 0.5s ease;
+}
+.is-open .fold-seal::after,
+.is-leaving .fold-seal::after {
+  animation: none;
+  opacity: 0;
 }
 
-.dust {
+.fold-caption {
   position: absolute;
-  bottom: 34%;
-  width: 5px;
-  height: 5px;
+  left: 0;
+  right: 0;
+  top: calc(var(--fold-y) + var(--fold-seal) / 2 + 32px);
+  padding: 14px 28px 18px;
+  text-align: center;
+  transition:
+    opacity 0.5s ease,
+    transform 0.5s ease;
+}
+/* soft strip of paper so the centre seam does not run through the words */
+.fold-caption::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 14px;
+  bottom: 16px;
+  width: 44px;
+  transform: translateX(-50%);
+  border-radius: 22px;
+  background: var(--fold-paper);
+  box-shadow: 0 0 16px 12px var(--fold-paper);
+}
+.fold-prompt,
+.fold-names {
+  position: relative;
+}
+.fold-prompt {
+  color: var(--color-gold-700);
+  animation: promptPulse 2.4s ease-in-out infinite;
+}
+.fold-names {
+  margin-top: 12px;
+  font-size: clamp(26px, 8.4vw, 34px);
+  line-height: 1.15;
+  color: var(--color-royal-900);
+}
+.is-open .fold-caption,
+.is-leaving .fold-caption {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* gold dust and confetti rising from the bottom edge */
+.fold-dust {
+  position: absolute;
+  bottom: -14px;
   border-radius: 9999px;
-  background: radial-gradient(circle, #f3e3ae, #d4af37 70%);
-  box-shadow: 0 0 8px rgba(212, 175, 55, 0.8);
+  background: radial-gradient(circle, #f4d77e, #c18f24 68%);
+  box-shadow: 0 0 9px rgba(193, 143, 36, 0.7);
   opacity: 0;
-  animation: dustRise var(--dur) cubic-bezier(0.3, 0.4, 0.6, 1) var(--delay) forwards;
+  animation: foldDust var(--dur) cubic-bezier(0.22, 0.6, 0.36, 1) var(--delay) forwards;
   pointer-events: none;
+}
+.fold-dust.is-flake {
+  border-radius: 1px;
+  background: linear-gradient(135deg, #f0d47a, #b5831d);
+  box-shadow: 0 1px 2px rgba(110, 76, 12, 0.35);
+}
+
+/* narrow phones: tuck the border in so the names clear the vines */
+@media (max-width: 360px) {
+  .fold-paper::before {
+    inset: 7px;
+  }
+  .fold-flap-l .fold-vine {
+    left: 9px;
+  }
+  .fold-flap-r .fold-vine {
+    right: 9px;
+  }
+}
+/* tablets and desktop: a larger seal, ribbon and names for the wider page */
+@media (min-width: 768px) {
+  .fold-root {
+    --fold-seal: 110px;
+    --fold-band: 54px;
+  }
+  .fold-flap-l .fold-vine {
+    left: 30px;
+  }
+  .fold-flap-r .fold-vine {
+    right: 30px;
+  }
+  .fold-paper::before {
+    inset: 18px;
+  }
+  .fold-prompt {
+    font-size: 12px;
+  }
+  .fold-names {
+    font-size: 46px;
+  }
+}
+
+@keyframes foldSealBreath {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+@keyframes foldSealRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.85;
+  }
+  100% {
+    transform: scale(1.55);
+    opacity: 0;
+  }
+}
+@keyframes foldDust {
+  0% {
+    transform: translate(0, 0) rotate(0deg) scale(0.4);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--o, 0.9);
+  }
+  100% {
+    transform: translate(var(--dx), var(--dy)) rotate(var(--rot, 0deg)) scale(1);
+    opacity: 0;
+  }
 }
 
 /* ---------------------------- petals ------------------------------ */
@@ -804,12 +961,14 @@ body {
     background-position: 50% center;
   }
   .kenburns,
-  .dust,
   .petal,
   .hero-petal,
   .eq-bar,
   .cue-line::after,
-  .wax-seal::after {
+  .fold-seal,
+  .fold-seal::after,
+  .fold-prompt,
+  .fold-dust {
     animation: none !important;
   }
   .reveal {

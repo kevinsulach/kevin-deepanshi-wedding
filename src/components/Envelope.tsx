@@ -1,9 +1,12 @@
-import { useCallback, useEffect, useState, type CSSProperties } from "react";
+import { useCallback, useEffect, useId, useRef, useState, type CSSProperties } from "react";
 import { WEDDING } from "../config";
 import { usePrefersReducedMotion } from "../lib/reveal";
-import { Monogram } from "./Ornaments";
 
-type Phase = "sealed" | "opening" | "exiting" | "done";
+/* The opening: two folded paper flaps that meet in the centre, held shut by
+   a satin ribbon and a square gold wax seal. Tapping the seal rolls the flaps
+   apart like curtains and reveals the invitation (the real page) behind. */
+
+type Phase = "sealed" | "opening" | "leaving";
 
 type DustSpec = {
   id: number;
@@ -11,22 +14,95 @@ type DustSpec = {
   size: number;
   dx: number;
   dy: number;
+  rot: number;
   dur: number;
   delay: number;
   o: number;
+  flake: boolean;
 };
 
 function makeDust(): DustSpec[] {
-  return Array.from({ length: 26 }, (_, i) => ({
-    id: i,
-    left: 8 + Math.random() * 84,
-    size: 2.5 + Math.random() * 4.5,
-    dx: (Math.random() - 0.5) * 160,
-    dy: -(140 + Math.random() * 260),
-    dur: 1.9 + Math.random() * 1.5,
-    delay: Math.random() * 0.9,
-    o: 0.5 + Math.random() * 0.5,
-  }));
+  const h = typeof window === "undefined" ? 800 : window.innerHeight;
+  return Array.from({ length: 54 }, (_, i) => {
+    const flake = i % 3 === 0;
+    return {
+      id: i,
+      left: 2 + Math.random() * 96,
+      size: flake ? 5 + Math.random() * 4 : 3.5 + Math.random() * 5,
+      dx: (Math.random() - 0.5) * 180,
+      dy: -(h * (0.3 + Math.random() * 0.62)),
+      rot: (Math.random() - 0.5) * 900,
+      dur: 1.6 + Math.random() * 1.0,
+      delay: Math.random() * 0.6,
+      o: 0.55 + Math.random() * 0.45,
+      flake,
+    };
+  });
+}
+
+/** Embossed floral vine that runs down the outer edge of a flap. */
+function VineBorder() {
+  const id = "vine" + useId().replace(/[^a-zA-Z0-9]/g, "");
+  return (
+    <svg className="fold-vine" width="52" height="100%" aria-hidden="true">
+      <defs>
+        <pattern id={id} width="52" height="132" patternUnits="userSpaceOnUse">
+          <g fill="none" stroke="#c9ae84" strokeWidth="1.15" strokeLinecap="round" strokeLinejoin="round">
+            {/* winding stem — start and end tangents match so it tiles seamlessly */}
+            <path d="M26 0 C40 16.5 40 49.5 26 66 C12 82.5 12 115.5 26 132" />
+            {/* tendrils */}
+            <path d="M33.5 13 c5 -1 8 2 6.5 5.5 c-1 2.3 -4 1.8 -3.6 -0.4" />
+            <path d="M18.5 79 c-5 -1 -8 2 -6.5 5.5 c1 2.3 4 1.8 3.6 -0.4" />
+            <g fill="rgba(212,175,55,0.13)">
+              {/* leaves */}
+              <path d="M36.5 27 C42 21 47.5 20.5 50 14.5 C43.5 15.5 38 19 36.5 27 Z" />
+              <path d="M36 41 C42 44.5 46.5 49 49 55.5 C42.5 54.5 37.5 49.5 36 41 Z" />
+              <path d="M30 59 C33 54 38 53 41.5 49.5 C41 55 36.5 59.5 30 59 Z" />
+              <path d="M15.5 93 C10 87 4.5 86.500 2 80.500 C8.500 81.500 14 85 15.5 93 Z" />
+              <path d="M16 107 C10 110.500 5.500 115 3 121.500 C9.500 120.500 14.500 115.500 16 107 Z" />
+              <path d="M22 125 C19 120 14 119 10.500 115.500 C11 121 15.500 125.500 22 125 Z" />
+              {/* blossoms */}
+              <g transform="translate(13 33)">
+                {[0, 72, 144, 216, 288].map((a) => (
+                  <ellipse key={a} cx="0" cy="-4.6" rx="2.5" ry="3.5" transform={`rotate(${a})`} />
+                ))}
+                <circle r="1.5" />
+              </g>
+              <g transform="translate(39 99)">
+                {[36, 108, 180, 252, 324].map((a) => (
+                  <ellipse key={a} cx="0" cy="-4.6" rx="2.5" ry="3.5" transform={`rotate(${a})`} />
+                ))}
+                <circle r="1.5" />
+              </g>
+              {/* buds */}
+              <circle cx="46" cy="33" r="1.5" />
+              <circle cx="6" cy="99" r="1.5" />
+              <circle cx="20" cy="50" r="1.1" />
+              <circle cx="32" cy="116" r="1.1" />
+            </g>
+          </g>
+        </pattern>
+      </defs>
+      <rect width="52" height="100%" fill={`url(#${id})`} />
+    </svg>
+  );
+}
+
+function Flap({ side }: { side: "l" | "r" }) {
+  return (
+    <div className={`fold-flap fold-flap-${side}`} aria-hidden="true">
+      <div className="fold-clip">
+        <div className="fold-paper">
+          <VineBorder />
+          <span className="fold-ribbon" />
+        </div>
+      </div>
+      {/* the curl of paper at the moving edge */}
+      <div className="fold-mover">
+        <span className="fold-roll" />
+      </div>
+    </div>
+  );
 }
 
 export default function Envelope({
@@ -35,133 +111,96 @@ export default function Envelope({
 }: {
   /** called the instant the guest taps the seal (safe to start audio) */
   onSealTap: () => void;
-  /** called when the overlay has fully exited */
+  /** called when the opening has fully finished */
   onDone: () => void;
 }) {
   const [phase, setPhase] = useState<Phase>("sealed");
   const [dust, setDust] = useState<DustSpec[]>([]);
   const reduced = usePrefersReducedMotion();
+  const started = useRef(false);
+  const timers = useRef<number[]>([]);
 
   const open = useCallback(() => {
-    if (phase !== "sealed") return;
+    if (started.current) return;
+    started.current = true;
     onSealTap();
+    const later = (fn: () => void, ms: number) => timers.current.push(window.setTimeout(fn, ms));
     if (reduced) {
-      setPhase("exiting");
-      window.setTimeout(onDone, 650);
+      setPhase("leaving");
+      later(onDone, 600);
       return;
     }
     setPhase("opening");
-    window.setTimeout(() => setDust(makeDust()), 700);
-    window.setTimeout(() => setPhase("exiting"), 3200);
-    window.setTimeout(onDone, 4200);
-  }, [phase, reduced, onSealTap, onDone]);
+    later(() => setDust(makeDust()), 450);
+    later(() => setPhase("leaving"), 3050);
+    later(onDone, 3700);
+  }, [reduced, onSealTap, onDone]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Enter" || e.key === " ") open();
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        open();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const isOpen = phase === "opening" || phase === "exiting" || phase === "done";
+  useEffect(() => {
+    const pending = timers.current;
+    return () => pending.forEach((t) => window.clearTimeout(t));
+  }, []);
+
+  const rolling = phase !== "sealed" && !reduced;
 
   return (
     <div
-      className={`fixed inset-0 z-50 damask overflow-hidden ${phase === "done" ? "pointer-events-none" : ""}`}
-      aria-label="Wedding invitation envelope"
+      className={`fold-root ${rolling ? "is-open" : ""} ${phase === "leaving" ? "is-leaving" : ""}`}
+      aria-label="Sealed wedding invitation"
     >
-      {/* vignette */}
-      <div
-        className="absolute inset-0"
-        style={{
-          background:
-            "radial-gradient(ellipse at 50% 42%, transparent 30%, rgba(124, 10, 30, 0.75) 100%)",
-        }}
-      />
+      <Flap side="l" />
+      <Flap side="r" />
 
-      <div
-        className={`env-exit flex h-full w-full flex-col items-center justify-center gap-9 px-6 ${
-          phase === "exiting" ? "done" : ""
-        }`}
-      >
-        <Monogram className="w-12 h-12 text-gold-500/80" />
-
-        <div className="env-stage flex flex-col items-center">
-          <div className={`env ${isOpen ? "open" : ""}`}>
-            <div className="env-back" />
-
-            {/* folded paper flaps with wax seal — matches your screenshot */}
-            <div className={`folded-stage ${isOpen ? "folded-open" : ""}`}>
-              {/* left folded flap */}
-              <div className="paper-flap folded-flap-left" />
-              {/* right folded flap */}
-              <div className="paper-flap folded-flap-right" />
-
-              {/* central divider line where flaps meet */}
-              <div className="folded-divider" />
-
-              {/* wax seal in center */}
-              <button
-                type="button"
-                onClick={open}
-                className="wax-seal"
-                aria-label="Pull the seal to open your invitation"
-              >
-                {WEDDING.initials.replace(" & ", "&")}
-              </button>
-            </div>
-
-            {/* invitation card revealed behind flaps */}
-            <div className="env-card">
-              <Monogram className="w-10 h-10 text-gold-600" />
-              <p className="font-script text-[22px] leading-none text-royal-800">
-                You are invited
-              </p>
-              <p className="font-serif text-[13px] tracking-[0.14em] text-royal-700/90">
-                {WEDDING.groom} &amp; {WEDDING.bride}
-              </p>
-            </div>
-
-            <div className="env-pocket env-pocket-l" />
-            <div className="env-pocket env-pocket-r" />
-            <div className="env-pocket env-pocket-b" />
-            <div className="env-flap" />
-          </div>
-
-          {/* gold dust */}
-          {dust.map((d) => (
-            <span
-              key={d.id}
-              className="dust"
-              style={
-                {
-                  left: `${d.left}%`,
-                  width: d.size,
-                  height: d.size,
-                  "--dx": `${d.dx}px`,
-                  "--dy": `${d.dy}px`,
-                  "--dur": `${d.dur}s`,
-                  "--delay": `${d.delay}s`,
-                  "--o": d.o,
-                } as CSSProperties
-              }
-            />
-          ))}
+      <div className="fold-center">
+        <div className="fold-seal-wrap">
+          <button
+            type="button"
+            className="fold-seal"
+            onClick={open}
+            aria-label="Pull the seal to open your invitation"
+          >
+            {WEDDING.initials.replace(" & ", "&")}
+          </button>
         </div>
 
-        <div className="text-center">
-          <p
-            className="kicker text-gold-500/90"
-            style={{ animation: phase === "sealed" ? "promptPulse 2.4s ease-in-out infinite" : undefined }}
-          >
-            Pull the seal to open your invitation
-          </p>
-          <p className="mt-3 font-serif italic text-[15px] text-ivory-200/60">
+        <div className="fold-caption">
+          <p className="fold-prompt kicker">Pull the seal to open your invitation</p>
+          <p className="fold-names font-script">
             {WEDDING.groom} &amp; {WEDDING.bride}
           </p>
         </div>
       </div>
+
+      {dust.map((d) => (
+        <span
+          key={d.id}
+          className={`fold-dust ${d.flake ? "is-flake" : ""}`}
+          style={
+            {
+              left: `${d.left}%`,
+              width: d.size,
+              height: d.flake ? d.size * 1.7 : d.size,
+              "--dx": `${d.dx}px`,
+              "--dy": `${d.dy}px`,
+              "--rot": `${d.rot}deg`,
+              "--dur": `${d.dur}s`,
+              "--delay": `${d.delay}s`,
+              "--o": d.o,
+            } as CSSProperties
+          }
+        />
+      ))}
     </div>
   );
 }
