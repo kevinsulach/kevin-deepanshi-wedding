@@ -170,9 +170,20 @@ export default function Envelope({
             onClick={open}
             aria-label="Pull the seal to open your invitation"
           >
-            <span className="not-italic leading-none" style={{ fontSize: "34px", fontStyle: "normal" }}>
-              ੴ
-            </span>
+            <svg viewBox="0 0 64 64" className="h-[62%] w-[62%]" aria-hidden="true">
+              <text
+                x="32"
+                y="34"
+                textAnchor="middle"
+                dominantBaseline="central"
+                fill="currentColor"
+                fontFamily="'Noto Sans Gurmukhi', 'Raavi', 'Gurmukhi MN', sans-serif"
+                fontSize="36"
+                fontWeight="700"
+              >
+                ੴ
+              </text>
+            </svg>
           </button>
         </div>
 

@@ -8,10 +8,11 @@ export function Monogram({ className = "" }: { className?: string }) {
       <path d="M48 3 L48 10 M48 86 L48 93 M3 48 L10 48 M86 48 L93 48" stroke="currentColor" strokeWidth="1" opacity="0.7" />
       <text
         x="48"
-        y="60"
+        y="50"
         textAnchor="middle"
+        dominantBaseline="central"
         fill="currentColor"
-        fontFamily="'Noto Sans Gurmukhi', 'Raavi', 'Gurmukhi MN', serif"
+        fontFamily="'Noto Sans Gurmukhi', 'Raavi', 'Gurmukhi MN', sans-serif"
         fontSize="36"
         fontWeight="600"
       >
