@@ -47,7 +47,7 @@ export const WEDDING = {
   invitationHeading: "An Invitation",
   invitationMessage: [
     "From the first hello to this forever, every moment with you has felt like home. As we take this step — to stand as one, with our families beside us — our hearts are fullest when you are there.",
-    "Your blessings are the only luxury we seek, your presence the only gift we hope for. Join us as we say “I do” beneath the chandeliers of Delhi, and let the evening unfold in gold, music and memory.",
+    "Your blessings are the only luxury we seek, your presence the only gift we hope for. Join us as we commit to an ever lasting companionship, and let the evening unfold in gold, music and memory.",
   ],
   loveStory:
     "It began with a message that never stopped replying. Two worlds, one playlist, a thousand late-night calls — and a love that grew quieter, deeper and braver with every passing day. Now, with the blessings of both families, they are ready to make it forever.",
@@ -61,15 +61,15 @@ export const WEDDING = {
       photo: kevin,
       blurb:
         "Plans trips like missions and remembers every song you have ever loved. Engineer by profession, one-pan chef by passion, heart fully Deepanshi's.",
-      parents: "", // e.g. "Son of Sh. Rajesh & Smt. Sunita" — hidden when empty
+      parents: "S/O Mr Ajaypal Singh & Mrs Kamaljeet Kaur",
     },
     her: {
       name: "Deepanshi",
       title: "The Bride",
       photo: deepanshi,
       blurb:
-        "A designer's eye and a poet's heart. She turns ordinary evenings into gold — and has already promised to out-sing everyone at the sangeet.",
-      parents: "", // e.g. "Daughter of Sh. Anil & Smt. Meera" — hidden when empty
+        "Packs for every trip like a pro and turns ordinary days into adventures. Creative mind by profession, certified foodie by passion, heart fully Kevin’s.",
+      parents: "D/O Mr Ajay Thakur & Mrs Anita Thakur",
     },
   },
 
@@ -84,6 +84,11 @@ export const WEDDING = {
       subtitle: "Sukhmani Sahib Path 11:30 AM · Guru ka Langer 1:00 PM · Jaggo Night 8:00 PM",
       dateISO: "2027-01-20T11:30:00",
       time: "11:30 AM",
+      schedule: [
+        "Sukhmani Sahib Path 11:30 AM",
+        "Guru ka Langer 1:00 PM",
+        "Jaggo Night 8:00 PM",
+      ],
       venue: "Home, WZ-85, Gali No. 7A, Virender Nagar, Janakpuri, New Delhi, Delhi 110058, India",
     },
     {
@@ -92,6 +97,9 @@ export const WEDDING = {
       subtitle: "Haldi ceremony followed by lunch at 12:00 PM",
       dateISO: "2027-01-21T12:00:00",
       time: "12:00 PM",
+      schedule: [
+        "Haldi ceremony followed by lunch at 12:00 PM",
+      ],
       venue: "Home, WZ-85, Gali No. 7A, Virender Nagar, Janakpuri, New Delhi, Delhi 110058, India",
     },
     {
@@ -100,6 +108,12 @@ export const WEDDING = {
       subtitle: "8:00 AM Sairaah Bandi at home · 9:30 AM Laavan Phere at Bali Nagar Gurudwara · 12:00 PM reception at Majestic Crown · 5:00 PM Doli / Idaai",
       dateISO: "2027-01-22T09:30:00",
       time: "9:30 AM",
+      schedule: [
+        "Sairaah Bandi at home 8:00 AM",
+        "Laavan Phere at Bali Nagar Gurudwara 9:30 AM",
+        "Reception at Majestic Crown 12:00 PM",
+        "Doli / Idaai 5:00 PM",
+      ],
       venue: "Majestic Crown Banquet, 24, Najafgarh Rd, Block C, Najafgarh Road Industrial Area, New Delhi, Delhi 110015, India",
     },
   ],
@@ -156,10 +170,10 @@ export const WEDDING = {
   photos: {
     hero: heroCouple,
     gallery: [
-      { src: heroCouple, caption: "The two of them", place: "Majestic Crown" },
-      { src: rings, caption: "The promise", place: "Forever" },
-      { src: silhouette, caption: "Golden hour", place: "Palace corridor" },
-      { src: deepanshi, caption: "Her moment", place: "Portrait" },
+      { src: heroCouple, caption: "The two of them" },
+      { src: rings, caption: "The promise" },
+      { src: silhouette, caption: "Golden hour" },
+      { src: deepanshi, caption: "Her moment" },
     ],
     polaroids: [
       { src: rings, caption: "the promise" },
@@ -175,6 +189,9 @@ export const WEDDING = {
      paste its endpoint below (e.g. "https://formspree.io/f/xxxx") and
      the form will submit there. Leave null for on-screen
      confirmation only. */
+  /* Optional: to receive RSVPs in Google Sheets, deploy the Google Apps Script
+     from GOOGLE_SHEETS_SETUP.md as a Web App and paste its URL below. */
+  googleSheetWebAppUrl: null as string | null,
   rsvpFormEndpoint: null as string | null,
 };
 

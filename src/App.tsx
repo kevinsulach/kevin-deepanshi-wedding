@@ -13,7 +13,7 @@ import {
 } from "./components/Ornaments";
 import RsvpForm from "./components/RsvpForm";
 import ScratchReveal from "./components/ScratchReveal";
-import { WEDDING, formatDate, formatTime } from "./config";
+import { WEDDING, formatDate } from "./config";
 import { MusicPlayer } from "./lib/music";
 import { Reveal } from "./lib/reveal";
 
@@ -53,9 +53,6 @@ const HERO_PETALS = [
 ];
 
 function Hero() {
-  const dateText = formatDate(WEDDING.dateISO);
-  const timeText = formatTime(WEDDING.dateISO);
-
   return (
     <header className="paper relative flex min-h-svh items-center justify-center overflow-hidden px-4 py-14 sm:px-6">
       {HERO_PETALS.map((p, i) => (
@@ -94,10 +91,20 @@ function Hero() {
             <span className="gold-text block pt-1 font-script text-[64px] leading-[1.05] sm:text-[84px]">
               {WEDDING.groom}
             </span>
-            <span className="my-1 block font-serif text-xl italic text-gold-600">&amp;</span>
+            {WEDDING.story.him.parents && (
+              <span className="mt-1 block font-serif text-xs italic tracking-wide text-royal-700/75 sm:text-sm">
+                {WEDDING.story.him.parents}
+              </span>
+            )}
+            <span className="my-2 block font-serif text-xl italic text-gold-600">&amp;</span>
             <span className="gold-text block font-script text-[64px] leading-[1.05] sm:text-[84px]">
               {WEDDING.bride}
             </span>
+            {WEDDING.story.her.parents && (
+              <span className="mt-1 block font-serif text-xs italic tracking-wide text-royal-700/75 sm:text-sm">
+                {WEDDING.story.her.parents}
+              </span>
+            )}
           </h1>
 
           <Divider className="mx-auto mt-5 h-6 w-52 text-gold-600 sm:w-60" />
@@ -110,20 +117,7 @@ function Hero() {
 
           <div className="mt-8">
             <p className="font-serif text-[22px] font-semibold text-royal-900 sm:text-2xl">
-              {dateText ?? "Date to be announced"}
-              {WEDDING.dateTentative && dateText && (
-                <span className="ml-2 inline-block translate-y-[-2px] border border-dashed border-gold-600/60 px-2 py-0.5 align-middle font-sans text-[8px] font-semibold tracking-[0.24em] text-gold-700 uppercase">
-                  to be confirmed
-                </span>
-              )}
-            </p>
-            {timeText && (
-              <p className="mt-2 font-sans text-[10px] font-semibold tracking-[0.34em] text-royal-700/70 uppercase">
-                {timeText}
-              </p>
-            )}
-            <p className="kicker mt-4 text-gold-600">
-              {WEDDING.venue} · {WEDDING.city}
+              22nd January 2027
             </p>
           </div>
         </div>
@@ -237,7 +231,7 @@ function Story() {
               </div>
             </div>
             <figcaption className="mt-3 text-center font-serif text-[15px] italic text-royal-700/80">
-              Where every “always” begins
+              Two souls, one shared destiny
             </figcaption>
           </figure>
         </Reveal>

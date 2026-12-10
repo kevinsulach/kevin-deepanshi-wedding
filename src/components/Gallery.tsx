@@ -65,9 +65,6 @@ export default function Gallery() {
                 </div>
                 <p className="mt-2.5 text-center font-serif text-[15px] italic text-royal-800">
                   {img.caption}
-                  <span className="ml-2 not-italic font-sans text-[9px] tracking-[0.28em] text-gold-600 uppercase">
-                    {img.place}
-                  </span>
                 </p>
               </button>
             ))}
@@ -125,7 +122,7 @@ export default function Gallery() {
             <figcaption className="mt-4 text-center">
               <span className="font-script text-2xl text-gold-300">{items[open].caption}</span>
               <span className="ml-3 font-sans text-[9px] tracking-[0.3em] text-ivory-200/60 uppercase">
-                {items[open].place} · {open + 1}/{items.length}
+                {open + 1}/{items.length}
               </span>
             </figcaption>
           </figure>

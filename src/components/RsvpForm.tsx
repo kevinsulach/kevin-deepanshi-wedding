@@ -9,19 +9,35 @@ export default function RsvpForm() {
   const [name, setName] = useState("");
   const [status, setStatus] = useState<Status>(null);
   const [guests, setGuests] = useState("1");
-  const [dietary, setDietary] = useState("");
   const [blessing, setBlessing] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [error, setError] = useState("");
   const reduced = usePrefersReducedMotion();
 
   const celebrate = () => {
+    const attendingText = status === "accept" ? "Joyfully accepts" : "Regretfully declines";
+    const guestCount = status === "decline" ? "0" : guests;
+
+    if (WEDDING.googleSheetWebAppUrl) {
+      void fetch(WEDDING.googleSheetWebAppUrl, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify({
+          name: name.trim(),
+          attending: attendingText,
+          guests: guestCount,
+          blessing: blessing.trim(),
+          submittedAt: new Date().toISOString(),
+        }),
+      }).catch(() => undefined);
+    }
+
     if (WEDDING.rsvpFormEndpoint) {
       const data = new FormData();
       data.append("name", name);
-      data.append("attending", status === "accept" ? "Joyfully accepts" : "Regretfully declines");
-      data.append("guests", guests);
-      data.append("dietary", dietary);
+      data.append("attending", attendingText);
+      data.append("guests", guestCount);
       data.append("blessing", blessing);
       void fetch(WEDDING.rsvpFormEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } }).catch(
         () => undefined,
@@ -87,9 +103,11 @@ export default function RsvpForm() {
     <section id="rsvp" className="paper relative py-16 sm:py-24">
       <div className="mx-auto w-full max-w-xl px-6">
         <Reveal className="text-center">
-          <p className="kicker text-gold-600">Répondez s'il vous plaît</p>
+          <p className="text-sm font-medium tracking-normal text-gold-600">
+            ਇਸ ਖਾਸ ਦਿਨ 'ਤੇ ਸਾਡੀਆਂ ਖੁਸ਼ੀਆਂ ਵਿੱਚ ਜ਼ਰੂਰ ਸ਼ਾਮਲ ਹੋਵੋ
+          </p>
           <h2 className="mt-3 font-script text-4xl text-royal-800 sm:text-5xl">
-            Will you <span className="gold-text">join us?</span>
+            Please do <span className="gold-text">join us!</span>
           </h2>
           <p className="mx-auto mt-4 max-w-sm font-serif text-lg italic text-royal-700/85">
             {formatDate(WEDDING.dateISO) ?? "Our celebration"} · {WEDDING.venue}, {WEDDING.city}
@@ -123,7 +141,6 @@ export default function RsvpForm() {
                     setName("");
                     setStatus(null);
                     setGuests("1");
-                    setDietary("");
                     setBlessing("");
                   }}
                 >
@@ -172,32 +189,19 @@ export default function RsvpForm() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-1 gap-7 sm:grid-cols-2">
-                    <div>
-                      <label className="field-label" htmlFor="rsvp-guests">Number of guests</label>
-                      <select
-                        id="rsvp-guests"
-                        className="field mt-1.5 cursor-pointer appearance-none"
-                        value={guests}
-                        onChange={(e) => setGuests(e.target.value)}
-                        disabled={status === "decline"}
-                      >
-                        {["1", "2", "3", "4"].map((n) => (
-                          <option key={n} value={n}>{n === "1" ? "Just me" : `${n} guests`}</option>
-                        ))}
-                      </select>
-                    </div>
-                    <div>
-                      <label className="field-label" htmlFor="rsvp-dietary">Dietary preferences</label>
-                      <input
-                        id="rsvp-dietary"
-                        className="field mt-1.5"
-                        type="text"
-                        placeholder="Vegetarian, Jain…"
-                        value={dietary}
-                        onChange={(e) => setDietary(e.target.value)}
-                      />
-                    </div>
+                  <div>
+                    <label className="field-label" htmlFor="rsvp-guests">Number of guests</label>
+                    <select
+                      id="rsvp-guests"
+                      className="field mt-1.5 cursor-pointer appearance-none"
+                      value={guests}
+                      onChange={(e) => setGuests(e.target.value)}
+                      disabled={status === "decline"}
+                    >
+                      {["1", "2", "3", "4"].map((n) => (
+                        <option key={n} value={n}>{n === "1" ? "Just me" : `${n} guests`}</option>
+                      ))}
+                    </select>
                   </div>
 
                   <div>

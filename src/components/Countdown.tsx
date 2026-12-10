@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { WEDDING, formatDate, formatTime } from "../config";
+import { WEDDING, formatDate } from "../config";
 import { Reveal } from "../lib/reveal";
 import { Divider } from "./Ornaments";
 
@@ -76,11 +76,6 @@ export default function Countdown() {
                   </span>
                 )}
               </p>
-              {formatTime(WEDDING.dateISO) && (
-                <p className="mt-1 font-serif text-base text-gold-300/90">
-                  {formatTime(WEDDING.dateISO)} · {WEDDING.venue}, {WEDDING.city}
-                </p>
-              )}
             </>
           ) : (
             <div className="mx-auto mt-10 max-w-md border border-gold-500/30 bg-royal-900/60 px-8 py-10">

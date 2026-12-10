@@ -56,25 +56,35 @@ function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
         <article className="group border border-gold-500/30 bg-royal-950/60 p-6 shadow-[0_24px_50px_-30px_rgba(0,0,0,0.8)] transition-colors duration-500 hover:border-gold-500/60 sm:p-7">
           <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
             <h3 className="font-serif text-2xl font-semibold text-ivory-50 sm:text-[28px]">{ev.name}</h3>
-            <span className="font-serif text-sm italic text-gold-300/85">{ev.subtitle}</span>
           </div>
 
-          <div className="mt-5 flex flex-wrap gap-x-6 gap-y-3 border-t border-gold-500/20 pt-5 font-serif text-[15px] text-ivory-100/90">
-            <span className="inline-flex items-center gap-2.5">
-              <CalendarIcon className="h-4 w-4 text-gold-400" />
+          <div className="mt-5 flex flex-col gap-y-3 border-t border-gold-500/20 pt-5 font-serif text-[15px] text-ivory-100/90">
+            <span className="inline-flex items-center gap-2.5 font-semibold text-gold-200">
+              <CalendarIcon className="h-4 w-4 shrink-0 text-gold-400" />
               {date ?? (
                 <span className="border border-dashed border-gold-500/50 px-2.5 py-0.5 font-sans text-[9px] tracking-[0.22em] text-gold-300 uppercase">
                   To be announced
                 </span>
               )}
             </span>
-            <span className="inline-flex items-center gap-2.5">
-              <ClockIcon className="h-4 w-4 text-gold-400" />
-              {ev.time ?? "Time to be announced"}
-            </span>
-            <span className="inline-flex items-center gap-2.5">
-              <MapPinIcon className="h-4 w-4 text-gold-400" />
-              {ev.venue}
+            {ev.schedule && ev.schedule.length > 0 ? (
+              <ul className="space-y-1.5 pl-0.5">
+                {ev.schedule.map((item) => (
+                  <li key={item} className="inline-flex w-full items-center gap-2.5 text-ivory-100/90">
+                    <ClockIcon className="h-4 w-4 shrink-0 text-gold-400" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <span className="inline-flex items-center gap-2.5">
+                <ClockIcon className="h-4 w-4 shrink-0 text-gold-400" />
+                {ev.time ?? "Time to be announced"}
+              </span>
+            )}
+            <span className="inline-flex items-start gap-2.5">
+              <MapPinIcon className="mt-0.5 h-4 w-4 shrink-0 text-gold-400" />
+              <span>{ev.venue}</span>
             </span>
           </div>
 
@@ -102,9 +112,8 @@ export default function Events() {
       <div className="hairline-h absolute left-0 right-0 top-0" />
       <div className="mx-auto w-full max-w-2xl px-6">
         <Reveal className="text-center">
-          <p className="kicker text-gold-400/90">The celebrations</p>
           <h2 className="mt-3 font-script text-4xl text-ivory-50 sm:text-5xl">
-            An evening of <span className="gold-text">three</span>
+            The <span className="gold-text">celebrations</span>
           </h2>
           <p className="mx-auto mt-4 max-w-md font-serif text-lg italic text-ivory-200/80">
             Each event sealed with its own blessing — the dates will follow, like starlight after dark.
