@@ -5,6 +5,7 @@ import Events from "./components/Events";
 import Gallery from "./components/Gallery";
 import MusicToggle from "./components/MusicToggle";
 import {
+  ChevronIcon,
   CornerFlourish,
   Divider,
   MandalaRing,
@@ -27,18 +28,25 @@ function ScrollCue() {
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
+
+  const scrollDown = () => {
+    window.scrollBy({ top: window.innerHeight * 0.85, behavior: "smooth" });
+  };
+
   return (
-    <div
-      aria-hidden="true"
-      className={`fixed bottom-5 left-1/2 z-30 flex -translate-x-1/2 flex-col items-center gap-2 transition-opacity duration-700 ${
+    <button
+      type="button"
+      onClick={scrollDown}
+      aria-label="Scroll down to view more"
+      className={`fixed bottom-5 left-1/2 z-30 flex -translate-x-1/2 cursor-pointer items-center gap-2 rounded-full border border-gold-500/80 bg-ivory-50/95 px-5 py-2.5 shadow-[0_8px_24px_-6px_rgba(124,10,30,0.35)] backdrop-blur-sm transition-all duration-500 hover:border-gold-600 hover:bg-ivory-100 ${
         show ? "opacity-100" : "pointer-events-none opacity-0"
       }`}
     >
-      <span className="font-sans text-[8px] font-semibold tracking-[0.5em] text-royal-700/60 uppercase">
-        Scroll
+      <span className="font-sans text-[11px] font-bold tracking-[0.26em] text-royal-900 uppercase">
+        Scroll Down
       </span>
-      <span className="cue-line" />
-    </div>
+      <ChevronIcon className="h-4 w-4 animate-bounce text-royal-900" />
+    </button>
   );
 }
 
