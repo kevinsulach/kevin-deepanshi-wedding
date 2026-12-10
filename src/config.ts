@@ -61,7 +61,7 @@ export const WEDDING = {
       photo: kevin,
       blurb:
         "Plans trips like missions and remembers every song you have ever loved. Engineer by profession, one-pan chef by passion, heart fully Deepanshi's.",
-      parents: "S/O Mr Ajaypal Singh & Mrs Kamaljeet Kaur",
+      parents: "S/O Mrs Kamaljeet Kaur & Mr Ajaypal Singh",
     },
     her: {
       name: "Deepanshi",
@@ -69,7 +69,7 @@ export const WEDDING = {
       photo: deepanshi,
       blurb:
         "Packs for every trip like a pro and turns ordinary days into adventures. Creative mind by profession, certified foodie by passion, heart fully Kevin’s.",
-      parents: "D/O Mr Ajay Thakur & Mrs Anita Thakur",
+      parents: "D/O Mrs Anita Thakur & Mr Ajay Thakur",
     },
   },
 
@@ -105,14 +105,14 @@ export const WEDDING = {
     {
       id: "wedding",
       name: "The Wedding",
-      subtitle: "8:00 AM Sairaah Bandi at home · 9:30 AM Laavan Phere at Bali Nagar Gurudwara · 12:00 PM reception at Majestic Crown · 5:00 PM Doli / Idaai",
+      subtitle: "8:00 AM Sairaah Bandi at home · 9:30 AM Laavan Phere at Bali Nagar Gurudwara · 12:00 PM reception at Majestic Crown · 5:00 PM Doli / Vidai",
       dateISO: "2027-01-22T09:30:00",
       time: "9:30 AM",
       schedule: [
         "Sairaah Bandi at home 8:00 AM",
         "Laavan Phere at Bali Nagar Gurudwara 9:30 AM",
         "Reception at Majestic Crown 12:00 PM",
-        "Doli / Idaai 5:00 PM",
+        "Doli / Vidai 5:00 PM",
       ],
       venue: "Majestic Crown Banquet, 24, Najafgarh Rd, Block C, Najafgarh Road Industrial Area, New Delhi, Delhi 110015, India",
     },
@@ -173,6 +173,7 @@ export const WEDDING = {
       { src: heroCouple, caption: "The two of them" },
       { src: rings, caption: "The promise" },
       { src: silhouette, caption: "Golden hour" },
+      { src: kevin, caption: "His moment" },
       { src: deepanshi, caption: "Her moment" },
     ],
     polaroids: [

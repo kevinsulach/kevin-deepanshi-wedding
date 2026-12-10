@@ -190,9 +190,6 @@ function Story() {
         </div>
         <h3 className="gold-text mt-6 font-script text-5xl">{person.name}</h3>
         <p className="kicker mt-2 text-royal-700/70">{person.title}</p>
-        {person.parents && (
-          <p className="mt-2 font-sans text-[10px] tracking-[0.14em] text-royal-700/55">{person.parents}</p>
-        )}
         <p className="mx-auto mt-4 max-w-[270px] font-serif text-[16px] leading-relaxed text-royal-800/90">
           {person.blurb}
         </p>
