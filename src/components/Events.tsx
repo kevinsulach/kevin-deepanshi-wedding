@@ -19,7 +19,7 @@ function downloadICS(ev: WeddingEvent) {
   const lines = [
     "BEGIN:VCALENDAR",
     "VERSION:2.0",
-    "PRODID:-//Kevin and Deepanshi//Royal Wedding//EN",
+    "PRODID:-//Kevin and Deepanshi//Wedding//EN",
     "CALSCALE:GREGORIAN",
     "BEGIN:VEVENT",
     `UID:${ev.id}@kevanddeepanshi.wedding`,

@@ -1,4 +1,4 @@
-# Kevin & Deepanshi — A Royal Wedding Invitation 💌
+# Kevin & Deepanshi — A Wedding Invitation 💌
 
 A cinematic, mobile-first digital wedding invitation. Guests tap a wax-sealed
 royal envelope, watch gold dust rise, then scroll through the countdown,

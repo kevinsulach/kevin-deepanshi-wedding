@@ -96,7 +96,7 @@ export const WEDDING = {
     },
     {
       id: "wedding",
-      name: "The Royal Wedding",
+      name: "The Wedding",
       subtitle: "8:00 AM Sairaah Bandi at home · 9:30 AM Laavan Phere at Bali Nagar Gurudwara · 12:00 PM reception at Majestic Crown · 5:00 PM Doli / Idaai",
       dateISO: "2027-01-22T09:30:00",
       time: "9:30 AM",

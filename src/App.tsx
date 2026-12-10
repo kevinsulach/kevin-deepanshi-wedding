@@ -105,7 +105,7 @@ function Hero() {
           <p className="mt-5 font-serif text-lg italic leading-relaxed text-royal-700">
             request the honour of your presence
             <br />
-            at their royal wedding
+            at their wedding
           </p>
 
           <div className="mt-8">
@@ -453,10 +453,10 @@ export default function App() {
   return (
     <div className="min-h-screen">
       <main>
+        <ScratchReveal />
         <Hero />
         <Countdown />
         <Letter />
-        <ScratchReveal />
         <Events />
         <Story />
         <Gallery />
