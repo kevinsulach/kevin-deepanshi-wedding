@@ -39,7 +39,7 @@ export const WEDDING = {
        1. Drop your mp3 into `public/music/` (e.g. `public/music/wedding.mp3`)
        2. Set the line below to: musicUrl: "./music/wedding.mp3"
        (Keep the ./ at the start — it makes the song work on GitHub Pages.) */
-  musicUrl: "./music/perfect.mp3" as string | null,
+  musicUrl: "./music/wedding.mp3" as string | null,
 
   /* --------------------------- copy --------------------------- */
 
