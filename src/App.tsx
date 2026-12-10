@@ -114,12 +114,6 @@ function Hero() {
             <br />
             at their wedding
           </p>
-
-          <div className="mt-8">
-            <p className="font-serif text-[22px] font-semibold text-royal-900 sm:text-2xl">
-              22nd January 2027
-            </p>
-          </div>
         </div>
       </div>
     </header>
