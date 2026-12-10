@@ -191,7 +191,8 @@ export const WEDDING = {
      confirmation only. */
   /* Optional: to receive RSVPs in Google Sheets, deploy the Google Apps Script
      from GOOGLE_SHEETS_SETUP.md as a Web App and paste its URL below. */
-  googleSheetWebAppUrl: null as string | null,
+  googleSheetWebAppUrl:
+    "https://script.google.com/macros/s/AKfycbwz6km0PTboHlYEAelHiEYYfsugE-g5jw-Vyx5kXbXeUEBl3asWuqdJILhUirnUbJXb/exec" as string | null,
   rsvpFormEndpoint: null as string | null,
 };
 
