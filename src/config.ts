@@ -105,11 +105,11 @@ export const WEDDING = {
     {
       id: "wedding",
       name: "The Wedding",
-      subtitle: "8:00 AM Sairaah Bandi at home · 9:30 AM Laavan Phere at Bali Nagar Gurudwara · 12:00 PM reception at Majestic Crown · 5:00 PM Doli / Vidai",
+      subtitle: "8:00 AM Sehra Bandi at home · 9:30 AM Laavan Phere at Bali Nagar Gurudwara · 12:00 PM reception at Majestic Crown · 5:00 PM Doli / Vidai",
       dateISO: "2027-01-22T09:30:00",
       time: "9:30 AM",
       schedule: [
-        "Sairaah Bandi at home 8:00 AM",
+        "Sehra Bandi at home 8:00 AM",
         "Laavan Phere at Bali Nagar Gurudwara 9:30 AM",
         "Reception at Majestic Crown 12:00 PM",
         "Doli / Vidai 5:00 PM",
