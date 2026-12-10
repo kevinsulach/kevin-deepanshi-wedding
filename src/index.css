@@ -778,10 +778,13 @@ body {
   animation: foldDust var(--dur) cubic-bezier(0.22, 0.6, 0.36, 1) var(--delay) forwards;
   pointer-events: none;
 }
-.fold-dust.is-flake {
-  border-radius: 1px;
-  background: linear-gradient(135deg, #f0d47a, #b5831d);
-  box-shadow: 0 1px 2px rgba(110, 76, 12, 0.35);
+.fold-dust-heart {
+  position: absolute;
+  bottom: -14px;
+  opacity: 0;
+  animation: foldDust var(--dur) cubic-bezier(0.22, 0.6, 0.36, 1) var(--delay) forwards;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 4px rgba(124, 10, 30, 0.25));
 }
 
 /* narrow phones: tuck the border in so the names clear the vines */
@@ -978,7 +981,8 @@ body {
   .fold-seal,
   .fold-seal::after,
   .fold-prompt,
-  .fold-dust {
+  .fold-dust,
+  .fold-dust-heart {
     animation: none !important;
   }
   .reveal {

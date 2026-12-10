@@ -18,24 +18,25 @@ type DustSpec = {
   dur: number;
   delay: number;
   o: number;
-  flake: boolean;
+  color: string;
 };
+
+const HEART_COLORS = ["#e52e45", "#bf1a32", "#d4af37", "#f05263", "#c95b6c"];
 
 function makeDust(): DustSpec[] {
   const h = typeof window === "undefined" ? 800 : window.innerHeight;
-  return Array.from({ length: 54 }, (_, i) => {
-    const flake = i % 3 === 0;
+  return Array.from({ length: 42 }, (_, i) => {
     return {
       id: i,
-      left: 2 + Math.random() * 96,
-      size: flake ? 5 + Math.random() * 4 : 3.5 + Math.random() * 5,
+      left: 6 + Math.random() * 88,
+      size: 11 + Math.random() * 10,
       dx: (Math.random() - 0.5) * 180,
-      dy: -(h * (0.3 + Math.random() * 0.62)),
-      rot: (Math.random() - 0.5) * 900,
-      dur: 1.6 + Math.random() * 1.0,
-      delay: Math.random() * 0.6,
-      o: 0.55 + Math.random() * 0.45,
-      flake,
+      dy: -(h * (0.35 + Math.random() * 0.58)),
+      rot: (Math.random() - 0.5) * 90,
+      dur: 1.6 + Math.random() * 1.1,
+      delay: Math.random() * 0.5,
+      o: 0.75 + Math.random() * 0.25,
+      color: HEART_COLORS[i % HEART_COLORS.length],
     };
   });
 }
@@ -131,7 +132,7 @@ export default function Envelope({
       return;
     }
     setPhase("opening");
-    later(() => setDust(makeDust()), 450);
+    later(() => setDust(makeDust()), 120);
     later(() => setPhase("leaving"), 3050);
     later(onDone, 3700);
   }, [reduced, onSealTap, onDone]);
@@ -196,14 +197,16 @@ export default function Envelope({
       </div>
 
       {dust.map((d) => (
-        <span
+        <svg
           key={d.id}
-          className={`fold-dust ${d.flake ? "is-flake" : ""}`}
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          className="fold-dust-heart"
           style={
             {
               left: `${d.left}%`,
               width: d.size,
-              height: d.flake ? d.size * 1.7 : d.size,
+              height: d.size,
               "--dx": `${d.dx}px`,
               "--dy": `${d.dy}px`,
               "--rot": `${d.rot}deg`,
@@ -212,7 +215,12 @@ export default function Envelope({
               "--o": d.o,
             } as CSSProperties
           }
-        />
+        >
+          <path
+            d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+            fill={d.color}
+          />
+        </svg>
       ))}
     </div>
   );
