@@ -170,7 +170,9 @@ export default function Envelope({
             onClick={open}
             aria-label="Pull the seal to open your invitation"
           >
-            {WEDDING.initials.replace(" & ", "&")}
+            <span className="not-italic leading-none" style={{ fontSize: "34px", fontStyle: "normal" }}>
+              ੴ
+            </span>
           </button>
         </div>
 

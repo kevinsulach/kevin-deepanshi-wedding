@@ -17,7 +17,7 @@ import venueImg from "./assets/images/venue.jpg";
 export const WEDDING = {
   groom: "Kevin",
   bride: "Deepanshi",
-  initials: "K & D",
+  initials: "ੴ",
 
   /* ⭐ WEDDING DATE & TIME
      Edit to the final ceremony date — format "YYYY-MM-DDTHH:MM:SS"

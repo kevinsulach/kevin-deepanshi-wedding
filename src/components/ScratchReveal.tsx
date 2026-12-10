@@ -89,7 +89,7 @@ function drawFoil(canvas: HTMLCanvasElement) {
   const monoSize = Math.min(w, h) * 0.34;
   ctx.textAlign = "center";
   ctx.textBaseline = "middle";
-  ctx.font = `italic 700 ${monoSize}px "Cormorant Garamond", Georgia, serif`;
+  ctx.font = `600 ${monoSize}px "Noto Sans Gurmukhi", "Raavi", "Gurmukhi MN", serif`;
   ctx.fillStyle = "rgba(255,250,220,0.55)";
   ctx.fillText(WEDDING.initials, w / 2, h / 2 + 2 * dpr);
   ctx.fillStyle = "rgba(80,52,6,0.35)";

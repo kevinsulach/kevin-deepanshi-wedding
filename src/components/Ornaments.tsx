@@ -8,15 +8,14 @@ export function Monogram({ className = "" }: { className?: string }) {
       <path d="M48 3 L48 10 M48 86 L48 93 M3 48 L10 48 M86 48 L93 48" stroke="currentColor" strokeWidth="1" opacity="0.7" />
       <text
         x="48"
-        y="56"
+        y="60"
         textAnchor="middle"
         fill="currentColor"
-        fontFamily="Cormorant Garamond, Georgia, serif"
-        fontStyle="italic"
-        fontSize="24"
+        fontFamily="'Noto Sans Gurmukhi', 'Raavi', 'Gurmukhi MN', serif"
+        fontSize="36"
         fontWeight="600"
       >
-        K·D
+        ੴ
       </text>
     </svg>
   );
