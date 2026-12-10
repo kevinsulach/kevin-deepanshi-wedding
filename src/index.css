@@ -866,6 +866,15 @@ body {
   will-change: transform, opacity;
 }
 
+.petal-heart {
+  position: absolute;
+  opacity: 0;
+  animation: petalFly var(--dur) cubic-bezier(0.25, 0.55, 0.4, 1) var(--delay) forwards;
+  pointer-events: none;
+  will-change: transform, opacity;
+  filter: drop-shadow(0 2px 4px rgba(124, 10, 30, 0.25));
+}
+
 .hero-petal {
   position: absolute;
   top: 0;
@@ -962,6 +971,7 @@ body {
   }
   .kenburns,
   .petal,
+  .petal-heart,
   .hero-petal,
   .eq-bar,
   .cue-line::after,

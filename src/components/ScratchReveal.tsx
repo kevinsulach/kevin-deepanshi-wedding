@@ -16,10 +16,10 @@ type Petal = {
 };
 
 const PETAL_COLORS: [string, string][] = [
+  ["#fb7a88", "#e52e45"],
+  ["#f05263", "#bf1a32"],
   ["#f6e27a", "#d4af37"],
-  ["#f2c6c9", "#c98a8a"],
-  ["#fffdf4", "#e9dcb8"],
-  ["#f0b7a8", "#c96f5e"],
+  ["#f2c6c9", "#c95b6c"],
 ];
 
 function makePetals(): Petal[] {
@@ -30,11 +30,11 @@ function makePetals(): Petal[] {
     return {
       id: i,
       tx: Math.cos(angle) * dist,
-      ty: Math.abs(Math.sin(angle)) * dist + 60 + Math.random() * 120,
-      rot: (Math.random() - 0.5) * 640,
-      dur: 1.7 + Math.random() * 1.4,
-      delay: Math.random() * 0.35,
-      size: 10 + Math.random() * 10,
+      ty: Math.sin(angle) * dist - 40,
+      rot: (Math.random() - 0.5) * 90,
+      dur: 1.5 + Math.random() * 1.1,
+      delay: Math.random() * 0.3,
+      size: 12 + Math.random() * 10,
       c1,
       c2,
     };
@@ -238,12 +238,14 @@ export default function ScratchReveal() {
 
         <Reveal delay={150} from="zoom">
           <div className="relative mt-10">
-            {/* petal burst layer */}
+            {/* heart burst layer */}
             <div className="pointer-events-none absolute inset-0 z-20 overflow-hidden">
               {petals.map((p) => (
-                <span
+                <svg
                   key={p.id}
-                  className="petal"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  className="petal-heart"
                   style={
                     {
                       left: "50%",
@@ -255,11 +257,14 @@ export default function ScratchReveal() {
                       "--rot": `${p.rot}deg`,
                       "--dur": `${p.dur}s`,
                       "--delay": `${p.delay}s`,
-                      "--c1": p.c1,
-                      "--c2": p.c2,
                     } as CSSProperties
                   }
-                />
+                >
+                  <path
+                    d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"
+                    fill={p.c2}
+                  />
+                </svg>
               ))}
             </div>
 
