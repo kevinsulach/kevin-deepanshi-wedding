@@ -68,7 +68,7 @@ export default function Countdown() {
                 <Tile value={pad(minutes)} label="Minutes" animate />
                 <Tile value={pad(seconds)} label="Seconds" animate />
               </div>
-              <p className="mt-8 font-serif text-lg italic text-ivory-200/85">
+              <p className="mt-8 font-serif text-xl font-semibold italic text-ivory-50">
                 {formatDate(WEDDING.dateISO)}
                 {WEDDING.dateTentative && (
                   <span className="ml-2 align-middle font-sans text-[9px] not-italic tracking-[0.25em] text-gold-400/80 uppercase">

@@ -103,13 +103,13 @@ export default function RsvpForm() {
     <section id="rsvp" className="paper relative py-16 sm:py-24">
       <div className="mx-auto w-full max-w-xl px-6">
         <Reveal className="text-center">
-          <p className="text-sm font-medium tracking-normal text-gold-600">
+          <p className="text-base font-bold tracking-normal text-gold-700">
             ਇਸ ਖਾਸ ਦਿਨ 'ਤੇ ਸਾਡੀਆਂ ਖੁਸ਼ੀਆਂ ਵਿੱਚ ਜ਼ਰੂਰ ਸ਼ਾਮਲ ਹੋਵੋ
           </p>
           <h2 className="mt-3 font-script text-4xl text-royal-800 sm:text-5xl">
             Please do <span className="gold-text">join us!</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-sm font-serif text-lg italic text-royal-700/85">
+          <p className="mx-auto mt-4 max-w-sm font-serif text-xl font-semibold italic text-royal-900">
             {formatDate(WEDDING.dateISO) ?? "Our celebration"} · {WEDDING.venue}, {WEDDING.city}
           </p>
         </Reveal>
@@ -127,7 +127,7 @@ export default function RsvpForm() {
                 <p className="mt-4 font-script text-4xl text-royal-800 sm:text-5xl">
                   Thank you, <span className="gold-text">{name.trim().split(" ")[0]}</span>!
                 </p>
-                <p className="mx-auto mt-4 max-w-xs font-serif text-lg italic text-royal-700/90">
+                <p className="mx-auto mt-4 max-w-xs font-serif text-xl font-medium italic text-royal-900">
                   {status === "accept"
                     ? "Your blessings will make the night glow a little brighter. We can't wait to celebrate with you."
                     : "You will be missed dearly — know that our hearts, and a glass of something golden, will be raised in your honour."}
@@ -225,7 +225,7 @@ export default function RsvpForm() {
                     <HeartIcon className="h-3.5 w-3.5" />
                     Seal my reply
                   </button>
-                  <p className="text-center font-sans text-[10px] tracking-[0.14em] text-royal-700/50">
+                  <p className="text-center font-sans text-xs font-semibold tracking-[0.12em] text-royal-900/80">
                     Kindly respond at your earliest convenience
                   </p>
                 </div>

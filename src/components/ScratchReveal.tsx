@@ -231,7 +231,7 @@ export default function ScratchReveal() {
           <h2 className="mt-3 font-script text-4xl text-royal-800 sm:text-5xl">
             Scratch the <span className="gold-text">gold leaf</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-sm font-serif text-lg italic text-royal-700/85">
+          <p className="mx-auto mt-4 max-w-sm font-serif text-xl font-semibold italic text-royal-900">
             The most important day of our lives is hidden beneath the foil. Take your time.
           </p>
         </Reveal>
@@ -278,7 +278,7 @@ export default function ScratchReveal() {
                     {WEDDING.dateTentative && dateText && (
                       <span className="kicker text-gold-600/80">· to be confirmed ·</span>
                     )}
-                    <p className="font-serif text-base italic text-royal-700">
+                    <p className="font-serif text-lg font-semibold italic text-royal-900">
                       {WEDDING.venue} · {WEDDING.city}
                     </p>
                   </div>
@@ -301,7 +301,7 @@ export default function ScratchReveal() {
             </div>
 
             <p
-              className={`kicker mt-5 text-royal-700/60 transition-opacity duration-700 ${
+              className={`kicker mt-5 text-royal-900 transition-opacity duration-700 ${
                 revealed ? "opacity-0" : "opacity-100"
               }`}
             >

@@ -85,23 +85,23 @@ function Hero() {
         <div className="text-center">
           <Monogram className="mx-auto h-14 w-14 text-gold-600" />
 
-          <p className="kicker mt-6 text-royal-700/80">{WEDDING.tagline}</p>
+          <p className="kicker mt-6 text-royal-900">{WEDDING.tagline}</p>
 
           <h1 className="mt-4">
             <span className="gold-text block pt-1 font-script text-[64px] leading-[1.05] sm:text-[84px]">
               {WEDDING.groom}
             </span>
             {WEDDING.story.him.parents && (
-              <span className="mt-1 block font-serif text-xs italic tracking-wide text-royal-700/75 sm:text-sm">
+              <span className="mt-1 block font-serif text-sm font-semibold italic tracking-wide text-royal-900 sm:text-base">
                 {WEDDING.story.him.parents}
               </span>
             )}
-            <span className="my-2 block font-serif text-xl italic text-gold-600">&amp;</span>
+            <span className="my-2 block font-serif text-xl font-semibold italic text-gold-700">&amp;</span>
             <span className="gold-text block font-script text-[64px] leading-[1.05] sm:text-[84px]">
               {WEDDING.bride}
             </span>
             {WEDDING.story.her.parents && (
-              <span className="mt-1 block font-serif text-xs italic tracking-wide text-royal-700/75 sm:text-sm">
+              <span className="mt-1 block font-serif text-sm font-semibold italic tracking-wide text-royal-900 sm:text-base">
                 {WEDDING.story.her.parents}
               </span>
             )}
@@ -109,7 +109,7 @@ function Hero() {
 
           <Divider className="mx-auto mt-5 h-6 w-52 text-gold-600 sm:w-60" />
 
-          <p className="mt-5 font-serif text-lg italic leading-relaxed text-royal-700">
+          <p className="mt-5 font-serif text-xl font-semibold italic leading-relaxed text-royal-900">
             request the honour of your presence
             <br />
             at their wedding
@@ -138,7 +138,7 @@ function Letter() {
             {WEDDING.invitationMessage.map((para, i) => (
               <p
                 key={i}
-                className={`font-serif text-[19px] leading-[1.8] text-royal-800/95 ${
+                className={`font-serif text-[20px] font-medium leading-[1.8] text-royal-950 ${
                   i === 0
                     ? "first-letter:float-left first-letter:mr-3 first-letter:mt-1 first-letter:font-script first-letter:text-[64px] first-letter:leading-[0.65] first-letter:text-gold-600"
                     : ""
@@ -154,7 +154,7 @@ function Letter() {
           <p className="gold-text mt-10 font-script text-4xl">
             — {WEDDING.groom} &amp; {WEDDING.bride}
           </p>
-          <p className="kicker mt-3 text-royal-700/60">With the blessings of both families</p>
+          <p className="kicker mt-3 text-royal-900">With the blessings of both families</p>
         </Reveal>
       </div>
     </section>
@@ -189,8 +189,8 @@ function Story() {
           </div>
         </div>
         <h3 className="gold-text mt-6 font-script text-5xl">{person.name}</h3>
-        <p className="kicker mt-2 text-royal-700/70">{person.title}</p>
-        <p className="mx-auto mt-4 max-w-[270px] font-serif text-[16px] leading-relaxed text-royal-800/90">
+        <p className="kicker mt-2 text-royal-900">{person.title}</p>
+        <p className="mx-auto mt-4 max-w-[280px] font-serif text-[17px] font-medium leading-relaxed text-royal-950">
           {person.blurb}
         </p>
       </div>
@@ -221,7 +221,7 @@ function Story() {
                 />
               </div>
             </div>
-            <figcaption className="mt-3 text-center font-serif text-[15px] italic text-royal-700/80">
+            <figcaption className="mt-3 text-center font-serif text-base font-semibold italic text-royal-900 sm:text-lg">
               Two souls, one shared destiny
             </figcaption>
           </figure>
@@ -235,7 +235,7 @@ function Story() {
         <Reveal delay={120}>
           <div className="mx-auto mt-16 max-w-lg text-center">
             <Divider className="mx-auto h-6 w-44 text-gold-600" />
-            <p className="mt-6 font-serif text-lg italic leading-relaxed text-royal-800/90">
+            <p className="mt-6 font-serif text-xl font-medium italic leading-relaxed text-royal-950">
               {WEDDING.loveStory}
             </p>
           </div>
@@ -275,10 +275,10 @@ function Venue() {
           <Reveal>
             <p className="kicker text-gold-300">The venue</p>
             <h2 className="gold-text mt-2 font-script text-5xl sm:text-6xl">{WEDDING.venue}</h2>
-            <p className="mt-2 font-serif text-lg italic text-ivory-100/90">
+            <p className="mt-2 font-serif text-xl font-medium italic text-ivory-50">
               {WEDDING.city} · India
             </p>
-            <p className="mx-auto mt-3 max-w-md font-sans text-[11px] tracking-[0.18em] text-ivory-200/70">
+            <p className="mx-auto mt-3 max-w-md font-sans text-xs font-semibold tracking-[0.14em] text-ivory-50/90">
               {WEDDING.address}
             </p>
             <a className="btn btn-gold mt-6" href={WEDDING.mapUrl} target="_blank" rel="noreferrer">
@@ -292,7 +292,7 @@ function Venue() {
       <div className="paper py-14 sm:py-16">
         <div className="mx-auto w-full max-w-4xl px-6">
           <Reveal className="text-center">
-            <p className="mx-auto max-w-xl font-serif text-lg italic leading-relaxed text-royal-800/90">
+            <p className="mx-auto max-w-xl font-serif text-xl font-medium italic leading-relaxed text-royal-950">
               {WEDDING.venueBlurb}
             </p>
           </Reveal>
@@ -302,7 +302,7 @@ function Venue() {
                 <div className="h-full border border-gold-500/30 bg-ivory-50 px-6 py-7 text-center transition-colors duration-500 hover:border-gold-500/60">
                   <span className="mx-auto block h-2.5 w-2.5 rotate-45 border border-gold-500 bg-gold-500/20" />
                   <h3 className="mt-4 font-serif text-xl font-semibold text-royal-900">{tip.title}</h3>
-                  <p className="mt-2.5 font-serif text-[15px] leading-relaxed text-royal-700/90">{tip.text}</p>
+                  <p className="mt-2.5 font-serif text-[16px] font-medium leading-relaxed text-royal-900">{tip.text}</p>
                 </div>
               </Reveal>
             ))}
@@ -375,7 +375,7 @@ function Footer() {
         <p className="gold-text mt-4 font-script text-4xl">
           {WEDDING.groom} &amp; {WEDDING.bride}
         </p>
-        <p className="mt-3 font-serif text-base italic text-ivory-200/80">
+        <p className="mt-3 font-serif text-lg font-medium italic text-ivory-50/95">
           {dateText ?? "To be announced"} · {WEDDING.venue}, {WEDDING.city}
         </p>
 

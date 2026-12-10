@@ -58,7 +58,7 @@ function EventCard({ ev, index }: { ev: WeddingEvent; index: number }) {
             <h3 className="font-serif text-2xl font-semibold text-ivory-50 sm:text-[28px]">{ev.name}</h3>
           </div>
 
-          <div className="mt-5 flex flex-col gap-y-3 border-t border-gold-500/20 pt-5 font-serif text-[15px] text-ivory-100/90">
+          <div className="mt-5 flex flex-col gap-y-3 border-t border-gold-500/20 pt-5 font-serif text-[16px] font-medium text-ivory-50">
             <span className="inline-flex items-center gap-2.5 font-semibold text-gold-200">
               <CalendarIcon className="h-4 w-4 shrink-0 text-gold-400" />
               {date ?? (
@@ -115,7 +115,7 @@ export default function Events() {
           <h2 className="mt-3 font-script text-4xl text-ivory-50 sm:text-5xl">
             The <span className="gold-text">celebrations</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-md font-serif text-lg italic text-ivory-200/80">
+          <p className="mx-auto mt-4 max-w-md font-serif text-xl font-medium italic text-ivory-50/95">
             Each event sealed with its own blessing — the dates will follow, like starlight after dark.
           </p>
         </Reveal>

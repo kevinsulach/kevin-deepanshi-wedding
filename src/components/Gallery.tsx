@@ -38,7 +38,7 @@ export default function Gallery() {
           <h2 className="mt-3 font-script text-4xl text-royal-800 sm:text-5xl">
             Moments &amp; <span className="gold-text">memories</span>
           </h2>
-          <p className="mx-auto mt-4 max-w-md font-serif text-lg italic text-royal-700/85">
+          <p className="mx-auto mt-4 max-w-md font-serif text-xl font-semibold italic text-royal-900">
             A few glimpses from our journey — tap any frame to see it up close.
           </p>
         </Reveal>
@@ -63,7 +63,7 @@ export default function Gallery() {
                     />
                   </div>
                 </div>
-                <p className="mt-2.5 text-center font-serif text-[15px] italic text-royal-800">
+                <p className="mt-2.5 text-center font-serif text-base font-semibold italic text-royal-950">
                   {img.caption}
                 </p>
               </button>
