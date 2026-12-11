@@ -301,27 +301,6 @@ function Venue() {
           </Reveal>
         </div>
       </div>
-
-      <div className="paper py-14 sm:py-16">
-        <div className="mx-auto w-full max-w-4xl px-6">
-          <Reveal className="text-center">
-            <p className="mx-auto max-w-xl font-serif text-xl font-medium italic leading-relaxed text-royal-950">
-              {WEDDING.venueBlurb}
-            </p>
-          </Reveal>
-          <div className="mt-10 grid gap-6 sm:grid-cols-3">
-            {WEDDING.venueTips.map((tip, i) => (
-              <Reveal key={tip.title} delay={i * 120}>
-                <div className="h-full border border-gold-500/30 bg-ivory-50 px-6 py-7 text-center transition-colors duration-500 hover:border-gold-500/60">
-                  <span className="mx-auto block h-2.5 w-2.5 rotate-45 border border-gold-500 bg-gold-500/20" />
-                  <h3 className="mt-4 font-serif text-xl font-semibold text-royal-900">{tip.title}</h3>
-                  <p className="mt-2.5 font-serif text-[16px] font-medium leading-relaxed text-royal-900">{tip.text}</p>
-                </div>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-      </div>
     </section>
   );
 }
