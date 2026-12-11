@@ -3,6 +3,7 @@ import Countdown from "./components/Countdown";
 import Envelope from "./components/Envelope";
 import Events from "./components/Events";
 import Gallery from "./components/Gallery";
+import Glitter from "./components/Glitter";
 import MusicToggle from "./components/MusicToggle";
 import {
   ChevronIcon,
@@ -461,6 +462,8 @@ export default function App() {
         <RsvpForm />
       </main>
       <Footer />
+
+      <Glitter />
 
       <div className="grain" aria-hidden="true" />
 

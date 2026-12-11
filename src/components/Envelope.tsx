@@ -4,9 +4,10 @@ import { usePrefersReducedMotion } from "../lib/reveal";
 
 /* The opening: two folded paper flaps that meet in the centre, held shut by
    a satin ribbon and a square gold wax seal. Tapping the seal rolls the flaps
-   apart like curtains and reveals the invitation (the real page) behind. */
+   apart, a crimson stage curtain drops behind them, and the curtain rolls
+   away to reveal the invitation (the real page). */
 
-type Phase = "sealed" | "opening" | "leaving";
+type Phase = "sealed" | "opening" | "parting" | "leaving";
 
 type DustSpec = {
   id: number;
@@ -22,6 +23,16 @@ type DustSpec = {
 };
 
 const HEART_COLORS = ["#e52e45", "#bf1a32", "#d4af37", "#f05263", "#c95b6c"];
+
+/* deterministic sparkles so the curtain glitters the same on every open */
+const CURTAIN_GLINTS = Array.from({ length: 30 }, (_, i) => ({
+  left: ((i * 37.3 + 9) % 96) + 2,
+  top: ((i * 61.7 + 13) % 94) + 3,
+  size: 2 + ((i * 11) % 5) * 0.85,
+  delay: ((i * 17) % 50) / 10,
+  dur: 2.4 + ((i * 7) % 30) / 10,
+  big: i % 6 === 0,
+}));
 
 function makeDust(): DustSpec[] {
   const h = typeof window === "undefined" ? 800 : window.innerHeight;
@@ -133,8 +144,11 @@ export default function Envelope({
     }
     setPhase("opening");
     later(() => setDust(makeDust()), 120);
-    later(() => setPhase("leaving"), 3050);
-    later(onDone, 3700);
+    /* paper flaps clear at ~2.2s; the crimson curtain holds for a breath,
+       then rolls apart and the overlay fades away */
+    later(() => setPhase("parting"), 2350);
+    later(() => setPhase("leaving"), 4220);
+    later(onDone, 4920);
   }, [reduced, onSealTap, onDone]);
 
   useEffect(() => {
@@ -157,9 +171,48 @@ export default function Envelope({
 
   return (
     <div
-      className={`fold-root ${rolling ? "is-open" : ""} ${phase === "leaving" ? "is-leaving" : ""}`}
+      className={`fold-root ${rolling ? "is-open" : ""} ${
+        phase === "parting" || phase === "leaving" ? "is-parting" : ""
+      } ${phase === "leaving" ? "is-leaving" : ""}`}
       aria-label="Sealed wedding invitation"
     >
+      <div className="fold-curtains" aria-hidden="true">
+        <div className="fold-curtain-backdrop" />
+
+        <div className="fold-curtain fold-curtain-l">
+          <div className="fold-curtain-cloth">
+            <span className="fold-curtain-sheen" />
+            <span className="fold-curtain-roll" />
+          </div>
+        </div>
+        <div className="fold-curtain fold-curtain-r">
+          <div className="fold-curtain-cloth">
+            <span className="fold-curtain-sheen" />
+            <span className="fold-curtain-roll" />
+          </div>
+        </div>
+
+        <div className="fold-curtain-glints">
+          {CURTAIN_GLINTS.map((g, i) => (
+            <span
+              key={i}
+              className={`fold-glint ${g.big ? "is-big" : ""}`}
+              style={
+                {
+                  left: `${g.left}%`,
+                  top: `${g.top}%`,
+                  "--gs": `${g.size}px`,
+                  "--gd": `${g.dur}s`,
+                  "--gdelay": `${g.delay}s`,
+                } as CSSProperties
+              }
+            />
+          ))}
+        </div>
+
+        <span className="fold-curtain-rod" />
+      </div>
+
       <Flap side="l" />
       <Flap side="r" />
 
